@@ -10,4 +10,14 @@ public interface IProductRepository
     void Update(Product product);
     void Delete(Product product);
     Task SaveChangesAsync();
+
+    Task<(List<Product> Products, int TotalCount)> SearchAsync(
+    string? searchTerm,
+    int? categoryId,
+    decimal? minPrice,
+    decimal? maxPrice,
+    string sortBy,
+    string sortOrder,
+    int pageNumber,
+    int pageSize);
 }

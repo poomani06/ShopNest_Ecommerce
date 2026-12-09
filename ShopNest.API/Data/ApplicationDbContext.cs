@@ -53,6 +53,12 @@ public class ApplicationDbContext : DbContext
             entity.HasOne(p => p.Category)
                 .WithMany(c => c.Products)
                 .HasForeignKey(p => p.CategoryId);
+
+            entity.HasIndex(p => p.ProductName);
+
+            entity.HasIndex(p => p.CategoryId);
+
+            entity.HasIndex(p => p.Price);
         });
 
         modelBuilder.Entity<User>(entity =>
@@ -82,6 +88,7 @@ public class ApplicationDbContext : DbContext
 
             entity.Property(u => u.IsActive)
                 .HasDefaultValue(true);
+
         });
     }
 }

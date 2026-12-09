@@ -47,4 +47,64 @@ public class ProductRepository : IProductRepository
     {
         await _context.SaveChangesAsync();
     }
+
+    public async Task<(List<Product> Products, int TotalCount)> SearchAsync(
+    string? searchTerm,
+    int? categoryId,
+    decimal? minPrice,
+    decimal? maxPrice,
+    string sortBy,
+    string sortOrder,
+    int pageNumber,
+    int pageSize)
+    {
+        var query = _context.Products
+            .Include(p => p.Category)
+            .Where(p => p.IsActive)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            var keyword = searchTerm.Trim();
+
+            query = query.Where(p =>
+                p.ProductName.Contains(keyword) ||
+                (p.Description != null && p.Description.Contains(keyword)));
+        }
+
+        if (categoryId.HasValue)
+        {
+            query = query.Where(p => p.CategoryId == categoryId.Value);
+        }
+
+        if (minPrice.HasValue)
+        {
+            query = query.Where(p => p.Price >= minPrice.Value);
+        }
+
+        if (maxPrice.HasValue)
+        {
+            query = query.Where(p => p.Price <= maxPrice.Value);
+        }
+
+        var totalCount = await query.CountAsync();
+
+        query = sortBy.ToLower() switch
+        {
+            "price" => sortOrder == "desc"
+                ? query.OrderByDescending(p => p.Price)
+                : query.OrderBy(p => p.Price),
+
+            _ => sortOrder == "desc"
+                ? query.OrderByDescending(p => p.ProductName)
+                : query.OrderBy(p => p.ProductName)
+        };
+
+        var products = await query
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return (products, totalCount);
+    }
 }

@@ -81,4 +81,19 @@ public class ProductsController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpGet("search")]
+    public async Task<IActionResult> Search(
+    [FromQuery] ProductSearchRequestDto request)
+    {
+        try
+        {
+            var result = await _service.SearchAsync(request);
+            return Ok(result);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
 }
