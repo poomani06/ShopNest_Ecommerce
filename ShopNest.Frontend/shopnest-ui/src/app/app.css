@@ -28,3 +28,45 @@
 .app-content {
   padding: 24px;
 }
+.app-container {
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: #2563eb;
+}
+
+.app-header nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.app-header a {
+  color: #374151;
+  text-decoration: none;
+}
+
+.app-header button {
+  padding: 8px 14px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.app-content {
+  padding: 20px;
+}

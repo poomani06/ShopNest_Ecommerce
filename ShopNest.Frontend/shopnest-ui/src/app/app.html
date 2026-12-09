@@ -1,8 +1,28 @@
-
 <div class="app-container">
   <header class="app-header">
     <h1>ShopNest</h1>
-    <p>Admin Dashboard</p>
+
+    @if (authService.currentUser(); as user) {
+      <nav>
+        @if (user.role.toLowerCase() === 'admin') {
+          <a routerLink="/categories">Categories</a>
+          <a routerLink="/products">Products</a>
+        }
+
+        @if (user.role.toLowerCase() === 'customer') {
+          <a routerLink="/customer/dashboard">Dashboard</a>
+        }
+
+        <span>{{ user.name }}</span>
+
+        <button (click)="logout()">Logout</button>
+      </nav>
+    } @else {
+      <nav>
+        <a routerLink="/login">Login</a>
+        <a routerLink="/register">Register</a>
+      </nav>
+    }
   </header>
 
   <main class="app-content">

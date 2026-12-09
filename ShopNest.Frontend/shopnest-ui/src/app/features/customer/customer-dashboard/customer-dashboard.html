@@ -1,0 +1,11 @@
+<div class="dashboard">
+  <h2>Welcome, {{ authService.currentUser()?.name }}!</h2>
+
+  <p>Welcome to your ShopNest customer dashboard.</p>
+
+  <h3>Your Account</h3>
+
+  <p>Name: {{ authService.currentUser()?.name }}</p>
+  <p>Email: {{ authService.currentUser()?.email }}</p>
+  <p>Role: {{ authService.currentUser()?.role }}</p>
+</div>
