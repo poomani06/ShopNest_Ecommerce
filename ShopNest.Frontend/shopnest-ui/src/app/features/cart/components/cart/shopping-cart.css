@@ -1,0 +1,33 @@
+.cart-page {
+  padding: 24px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.cart-item input {
+  width: 70px;
+  padding: 8px;
+}
+
+.cart-item button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.total {
+  text-align: right;
+  margin-top: 24px;
+}
+
+.error {
+  color: #c62828;
+}

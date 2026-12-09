@@ -9,7 +9,11 @@ import { Unauthorized } from './features/auth/components/unauthorized/unauthoriz
 
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
+
 import { ProductCatalogue } from './features/products/components/product-catalogue/product-catalogue';
+import { ProductDetails } from './features/products/components/product-details/product-details';
+import { ShoppingCart } from './features/cart/components/cart/shopping-cart';
+
 export const routes: Routes = [
   {
     path: 'login',
@@ -43,6 +47,18 @@ export const routes: Routes = [
   {
   path: 'shop',
   component: ProductCatalogue,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+},
+{
+  path: 'shop/:id',
+  component: ProductDetails,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+},
+{
+  path: 'cart',
+  component: ShoppingCart,
   canActivate: [authGuard, roleGuard],
   data: { role: 'Customer' }
 },
