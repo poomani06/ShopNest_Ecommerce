@@ -1,1 +1,50 @@
-<p>category-form works!</p>
+<form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="category-form">
+  <h3>{{ category ? 'Edit Category' : 'Add Category' }}</h3>
+
+  <label for="categoryName">Category Name</label>
+  <input
+    id="categoryName"
+    type="text"
+    formControlName="categoryName"
+    placeholder="Enter category name"
+  />
+
+  @if (categoryForm.controls.categoryName.touched &&
+       categoryForm.controls.categoryName.invalid) {
+    <small class="error">
+      Category name is required (maximum 100 characters).
+    </small>
+  }
+
+  <label for="description">Description</label>
+  <textarea
+    id="description"
+    formControlName="description"
+    rows="3"
+    placeholder="Enter description"
+  ></textarea>
+
+  @if (categoryForm.controls.description.touched &&
+       categoryForm.controls.description.hasError('maxlength')) {
+    <small class="error">
+      Description cannot exceed 500 characters.
+    </small>
+  }
+
+  @if (category) {
+    <label class="checkbox-label">
+      <input type="checkbox" formControlName="isActive" />
+      Active
+    </label>
+  }
+
+  <div class="form-actions">
+    <button type="submit">
+      {{ category ? 'Update' : 'Create' }}
+    </button>
+
+    <button type="button" (click)="cancel.emit()">
+      Cancel
+    </button>
+  </div>
+</form>

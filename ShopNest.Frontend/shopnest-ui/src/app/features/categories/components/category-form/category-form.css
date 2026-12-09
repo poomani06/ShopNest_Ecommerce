@@ -1,0 +1,63 @@
+.category-form {
+  max-width: 500px;
+  padding: 20px;
+  margin: 20px 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.category-form h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.category-form label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.category-form input[type="text"],
+.category-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.form-actions button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.form-actions button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+.form-actions button:last-child {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.error {
+  display: block;
+  margin-top: 5px;
+  color: #dc2626;
+}

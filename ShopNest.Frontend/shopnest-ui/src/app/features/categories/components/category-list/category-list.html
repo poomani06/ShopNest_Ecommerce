@@ -1,49 +1,73 @@
-
 <div class="category-container">
+  <div class="category-header">
+    <div>
+      <h2>Category Management</h2>
+      <p>Manage your product categories.</p>
+    </div>
 
-  <h2>Category Management</h2>
-
-  <p>Manage your product categories.</p>
-
-  @if (isLoading) {
-    <p>Loading categories...</p>
-  }
+    <button class="add-button" (click)="openCreateForm()">
+      + Add Category
+    </button>
+  </div>
 
   @if (errorMessage) {
     <p class="error">{{ errorMessage }}</p>
   }
 
-  @if (!isLoading && !errorMessage) {
-
-    @if (categories.length === 0) {
-      <p>No categories found.</p>
-    } @else {
-
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Category Name</th>
-            <th>Description</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          @for (category of categories; track category.categoryId) {
-            <tr>
-              <td>{{ category.categoryId }}</td>
-              <td>{{ category.categoryName }}</td>
-              <td>{{ category.description || '-' }}</td>
-              <td>
-                {{ category.isActive ? 'Active' : 'Inactive' }}
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-
-    }
+  @if (showForm) {
+    <app-category-form
+      [category]="selectedCategory"
+      (save)="saveCategory($event)"
+      (cancel)="closeForm()"
+    />
   }
 
+  @if (isLoading) {
+    <p>Loading categories...</p>
+  } @else if (categories.length === 0) {
+    <p>No categories found.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Category Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (category of categories; track category.categoryId) {
+          <tr>
+            <td>{{ category.categoryId }}</td>
+            <td>{{ category.categoryName }}</td>
+            <td>{{ category.description || '-' }}</td>
+            <td>
+              <span [class.active]="category.isActive"
+                    [class.inactive]="!category.isActive">
+                {{ category.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td>
+              <button
+                class="edit-button"
+                (click)="openEditForm(category)"
+              >
+                Edit
+              </button>
+
+              <button
+                class="delete-button"
+                (click)="deleteCategory(category)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
 </div>
