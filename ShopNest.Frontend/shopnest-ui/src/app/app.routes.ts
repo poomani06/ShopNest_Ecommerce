@@ -9,7 +9,7 @@ import { Unauthorized } from './features/auth/components/unauthorized/unauthoriz
 
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
-
+import { ProductCatalogue } from './features/products/components/product-catalogue/product-catalogue';
 export const routes: Routes = [
   {
     path: 'login',
@@ -40,6 +40,12 @@ export const routes: Routes = [
     redirectTo: 'login',
     pathMatch: 'full'
   },
+  {
+  path: 'shop',
+  component: ProductCatalogue,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+},
   {
     path: '**',
     redirectTo: 'login'

@@ -1,0 +1,97 @@
+
+<section class="catalogue">
+  <h2>Shop Products</h2>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Search products..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onFilterChange()"
+    />
+
+    <select
+      [(ngModel)]="categoryId"
+      (ngModelChange)="onFilterChange()"
+    >
+      <option [ngValue]="null">All categories</option>
+      <option
+        *ngFor="let category of categories"
+        [ngValue]="category.categoryId"
+      >
+        {{ category.categoryName }}
+      </option>
+    </select>
+
+    <input
+      type="number"
+      min="0"
+      placeholder="Minimum price"
+      [(ngModel)]="minPrice"
+      (ngModelChange)="onFilterChange()"
+    />
+
+    <input
+      type="number"
+      min="0"
+      placeholder="Maximum price"
+      [(ngModel)]="maxPrice"
+      (ngModelChange)="onFilterChange()"
+    />
+
+    <select [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()">
+      <option value="name">Product name</option>
+      <option value="price">Price</option>
+    </select>
+
+    <select [(ngModel)]="sortOrder" (ngModelChange)="onFilterChange()">
+      <option value="asc">Ascending</option>
+      <option value="desc">Descending</option>
+    </select>
+
+    <button type="button" (click)="clearFilters()">
+      Clear filters
+    </button>
+  </div>
+
+  <p *ngIf="isLoading">Loading products...</p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div class="product-grid" *ngIf="!isLoading">
+    <article class="product-card" *ngFor="let product of products">
+      <h3>{{ product.productName }}</h3>
+      <p>{{ product.description }}</p>
+      <p>Category: {{ product.categoryName }}</p>
+      <strong>{{ product.price | currency:'INR':'symbol' }}</strong>
+    </article>
+  </div>
+
+  <p *ngIf="!isLoading && products.length === 0 && !errorMessage">
+    No products found.
+  </p>
+
+  <div class="pagination" *ngIf="totalPages > 0">
+    <button
+      type="button"
+      [disabled]="pageNumber === 1"
+      (click)="goToPage(pageNumber - 1)"
+    >
+      Previous
+    </button>
+
+    <span>Page {{ pageNumber }} of {{ totalPages }}</span>
+
+    <button
+      type="button"
+      [disabled]="pageNumber >= totalPages"
+      (click)="goToPage(pageNumber + 1)"
+    >
+      Next
+    </button>
+  </div>
+
+  <p>Total products: {{ totalCount }}</p>
+</section>
