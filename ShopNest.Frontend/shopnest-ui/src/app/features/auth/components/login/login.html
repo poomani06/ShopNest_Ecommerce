@@ -1,0 +1,45 @@
+<div class="auth-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <h2>Welcome Back</h2>
+    <p>Login to your ShopNest account.</p>
+
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      formControlName="email"
+      placeholder="Enter your email"
+    />
+
+    @if (loginForm.controls.email.touched &&
+         loginForm.controls.email.invalid) {
+      <small class="error">Enter a valid email.</small>
+    }
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      formControlName="password"
+      placeholder="Enter your password"
+    />
+
+    @if (loginForm.controls.password.touched &&
+         loginForm.controls.password.invalid) {
+      <small class="error">Password is required.</small>
+    }
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Logging in...' : 'Login' }}
+    </button>
+
+    <p>
+      Don't have an account?
+      <a routerLink="/register">Register</a>
+    </p>
+  </form>
+</div>

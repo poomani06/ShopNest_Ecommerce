@@ -1,0 +1,58 @@
+<div class="auth-container">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <h2>Create Account</h2>
+    <p>Register for ShopNest.</p>
+
+    <label for="name">Full Name</label>
+    <input
+      id="name"
+      type="text"
+      formControlName="name"
+      placeholder="Enter your name"
+    />
+
+    @if (registerForm.controls.name.touched &&
+         registerForm.controls.name.invalid) {
+      <small class="error">Name is required (maximum 100 characters).</small>
+    }
+
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      formControlName="email"
+      placeholder="Enter your email"
+    />
+
+    @if (registerForm.controls.email.touched &&
+         registerForm.controls.email.invalid) {
+      <small class="error">Enter a valid email.</small>
+    }
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      formControlName="password"
+      placeholder="Minimum 8 characters"
+    />
+
+    @if (registerForm.controls.password.touched &&
+         registerForm.controls.password.invalid) {
+      <small class="error">Password must contain at least 8 characters.</small>
+    }
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Registering...' : 'Register' }}
+    </button>
+
+    <p>
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </form>
+</div>
