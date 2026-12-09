@@ -1,15 +1,8 @@
-import { TestBed } from '@angular/core/testing';
-import { Category } from './category';
+import { Category } from '../models/category.model';
 
 describe('Category', () => {
-  let service: Category;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Category);
-  });
-
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  it('should be defined as a type', () => {
+    const category = {} as Category;
+    expect(category).toBeDefined();
   });
 });

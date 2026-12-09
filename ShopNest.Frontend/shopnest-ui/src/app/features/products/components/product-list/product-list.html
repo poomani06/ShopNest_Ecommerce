@@ -1,0 +1,75 @@
+<div class="product-container">
+  <div class="product-header">
+    <div>
+      <h2>Product Management</h2>
+      <p>Manage your store products.</p>
+    </div>
+
+    <button class="add-button" (click)="openCreateForm()">
+      + Add Product
+    </button>
+  </div>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (showForm) {
+    <app-product-form
+      [product]="selectedProduct"
+      (save)="saveProduct($event)"
+      (cancel)="closeForm()"
+    />
+  }
+
+  @if (isLoading) {
+    <p>Loading products...</p>
+  } @else if (products.length === 0) {
+    <p>No products found.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (product of products; track product.productId) {
+          <tr>
+            <td>{{ product.productId }}</td>
+            <td>{{ product.productName }}</td>
+            <td>{{ product.categoryName }}</td>
+            <td>{{ product.price | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td>
+              <span [class.active]="product.isActive"
+                    [class.inactive]="!product.isActive">
+                {{ product.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td>
+              <button
+                class="edit-button"
+                (click)="openEditForm(product)"
+              >
+                Edit
+              </button>
+
+              <button
+                class="delete-button"
+                (click)="deleteProduct(product)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

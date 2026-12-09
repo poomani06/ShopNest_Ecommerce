@@ -1,0 +1,86 @@
+<form
+  [formGroup]="categoryForm"
+  (ngSubmit)="onSubmit()"
+  class="product-form"
+>
+  <h3>{{ product ? 'Edit Product' : 'Add Product' }}</h3>
+
+  <label for="productName">Product Name</label>
+  <input
+    id="productName"
+    type="text"
+    formControlName="productName"
+    placeholder="Enter product name"
+  />
+
+  @if (categoryForm.controls.productName.touched &&
+       categoryForm.controls.productName.invalid) {
+    <small class="error">
+      Product name is required (maximum 150 characters).
+    </small>
+  }
+
+  <label for="description">Description</label>
+  <textarea
+    id="description"
+    formControlName="description"
+    rows="3"
+    placeholder="Enter description"
+  ></textarea>
+
+  @if (categoryForm.controls.description.touched &&
+       categoryForm.controls.description.hasError('maxlength')) {
+    <small class="error">
+      Description cannot exceed 500 characters.
+    </small>
+  }
+
+  <label for="price">Price</label>
+  <input
+    id="price"
+    type="number"
+    step="0.01"
+    min="0.01"
+    formControlName="price"
+  />
+
+  @if (categoryForm.controls.price.touched &&
+       categoryForm.controls.price.invalid) {
+    <small class="error">
+      Enter a valid price greater than zero.
+    </small>
+  }
+
+  <label for="categoryId">Category</label>
+  <select id="categoryId" formControlName="categoryId">
+    <option [ngValue]="0">Select Category</option>
+
+    @for (category of categories; track category.categoryId) {
+      <option [ngValue]="category.categoryId">
+        {{ category.categoryName }}
+      </option>
+    }
+  </select>
+
+  @if (categoryForm.controls.categoryId.touched &&
+       categoryForm.controls.categoryId.invalid) {
+    <small class="error">Please select a category.</small>
+  }
+
+  @if (product) {
+    <label class="checkbox-label">
+      <input type="checkbox" formControlName="isActive" />
+      Active
+    </label>
+  }
+
+  <div class="form-actions">
+    <button type="submit">
+      {{ product ? 'Update' : 'Create' }}
+    </button>
+
+    <button type="button" (click)="cancel.emit()">
+      Cancel
+    </button>
+  </div>
+</form>
