@@ -16,4 +16,6 @@ public class Product
 
     // Navigation property
     public Category Category { get; set; } = null!;
+
+    public ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
 }
