@@ -13,7 +13,7 @@ import {
   of,
   takeUntil
 } from 'rxjs';
-
+import { RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product';
 import { CategoryService } from '../../../categories/services/category';
 import { Product } from '../../models/product.model';
@@ -26,7 +26,7 @@ import {
 @Component({
   selector: 'app-product-catalogue',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './product-catalogue.html',
   styleUrl: './product-catalogue.css'
 })
