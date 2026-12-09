@@ -66,4 +66,50 @@ public class CartsController : ControllerBase
             ? userId
             : null;
     }
+
+    [HttpPut("items/{cartItemId:int}")]
+    public async Task<IActionResult> UpdateItem(
+    int cartItemId,
+    UpdateCartItemDto dto)
+    {
+        var userId = GetUserId();
+
+        if (userId == null)
+            return Unauthorized();
+
+        try
+        {
+            var cart = await _cartService.UpdateItemAsync(
+                userId.Value, cartItemId, dto);
+
+            return Ok(cart);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpDelete("items/{cartItemId:int}")]
+    public async Task<IActionResult> RemoveItem(int cartItemId)
+    {
+        var userId = GetUserId();
+
+        if (userId == null)
+            return Unauthorized();
+
+        try
+        {
+            return Ok(await _cartService.RemoveItemAsync(
+                userId.Value, cartItemId));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
 }

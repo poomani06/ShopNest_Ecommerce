@@ -22,6 +22,18 @@ public class CartRepository : ICartRepository
             .FirstOrDefaultAsync(c => c.UserId == userId);
     }
 
+    public async Task<CartItem?> GetItemAsync(
+        int cartItemId,
+        int userId)
+    {
+        return await _context.CartItems
+            .Include(i => i.Product)
+            .Include(i => i.Cart)
+            .FirstOrDefaultAsync(i =>
+                i.CartItemId == cartItemId &&
+                i.Cart.UserId == userId);
+    }
+
     public async Task<Product?> GetActiveProductAsync(int productId)
     {
         return await _context.Products
@@ -32,6 +44,12 @@ public class CartRepository : ICartRepository
     public async Task AddAsync(Cart cart)
     {
         await _context.Carts.AddAsync(cart);
+    }
+
+    public async Task RemoveItemAsync(CartItem item)
+    {
+        _context.CartItems.Remove(item);
+        await Task.CompletedTask;
     }
 
     public async Task SaveChangesAsync()

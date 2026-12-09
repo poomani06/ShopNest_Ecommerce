@@ -14,6 +14,8 @@ public class Product
 
     public bool IsActive { get; set; } = true;
 
+    public int Stock { get; set; } = 10;
+
     // Navigation property
     public Category Category { get; set; } = null!;
 

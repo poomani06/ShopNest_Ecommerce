@@ -63,6 +63,9 @@ public class ApplicationDbContext : DbContext
             entity.HasIndex(p => p.CategoryId);
 
             entity.HasIndex(p => p.Price);
+            entity.Property(p => p.Stock)
+    .IsRequired()
+    .HasDefaultValue(10);
         });
 
         modelBuilder.Entity<User>(entity =>
@@ -127,6 +130,7 @@ public class ApplicationDbContext : DbContext
                 .WithMany(p => p.CartItems)
                 .HasForeignKey(ci => ci.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
+
         });
     }
 }
