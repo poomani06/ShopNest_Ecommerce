@@ -1,11 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ShopNest.API.DTOs.Products;
 using ShopNest.API.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ShopNest.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+
 public class ProductsController : ControllerBase
 {
     private readonly IProductService _service;

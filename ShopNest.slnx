@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ShopNest.API.Tests/ShopNest.API.Tests.csproj" />
+  <Project Path="ShopNest.API/ShopNest.API.csproj" />
+</Solution>
