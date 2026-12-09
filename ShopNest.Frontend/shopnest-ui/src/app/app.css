@@ -1,0 +1,30 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.app-header {
+  background-color: #1e293b;
+  color: white;
+  padding: 20px 32px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.app-header p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+}
+
+.app-content {
+  padding: 24px;
+}

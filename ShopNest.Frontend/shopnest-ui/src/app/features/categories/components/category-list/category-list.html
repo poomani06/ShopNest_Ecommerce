@@ -1,0 +1,49 @@
+
+<div class="category-container">
+
+  <h2>Category Management</h2>
+
+  <p>Manage your product categories.</p>
+
+  @if (isLoading) {
+    <p>Loading categories...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (!isLoading && !errorMessage) {
+
+    @if (categories.length === 0) {
+      <p>No categories found.</p>
+    } @else {
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category Name</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (category of categories; track category.categoryId) {
+            <tr>
+              <td>{{ category.categoryId }}</td>
+              <td>{{ category.categoryName }}</td>
+              <td>{{ category.description || '-' }}</td>
+              <td>
+                {{ category.isActive ? 'Active' : 'Inactive' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    }
+  }
+
+</div>
