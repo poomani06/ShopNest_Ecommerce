@@ -14,7 +14,8 @@ import { ProductCatalogue } from './features/products/components/product-catalog
 import { ProductDetails } from './features/products/components/product-details/product-details';
 import { ShoppingCart } from './features/cart/components/cart/shopping-cart';
 import { Checkout } from './features/orders/components/checkout/checkout';
-
+import { OrderHistory } from './features/orders/components/order-history/order-history';
+import { OrderDetails } from './features/orders/components/order-details/order-details';
 
 export const routes: Routes = [
   {
@@ -67,6 +68,18 @@ export const routes: Routes = [
 {
   path: 'checkout',
   component: Checkout,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+},
+{
+  path: 'orders',
+  component: OrderHistory,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+},
+{
+  path: 'orders/:id',
+  component: OrderDetails,
   canActivate: [authGuard, roleGuard],
   data: { role: 'Customer' }
 },

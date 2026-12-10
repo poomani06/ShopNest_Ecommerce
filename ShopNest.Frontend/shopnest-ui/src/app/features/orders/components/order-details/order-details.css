@@ -1,0 +1,27 @@
+.order-details {
+  max-width: 800px;
+  margin: auto;
+  padding: 24px;
+  background: white;
+  border-radius: 10px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+button {
+  padding: 12px 20px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error {
+  color: #dc2626;
+}

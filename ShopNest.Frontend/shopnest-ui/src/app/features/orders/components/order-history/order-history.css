@@ -1,0 +1,26 @@
+.orders-page {
+  max-width: 900px;
+  margin: auto;
+  padding: 24px;
+}
+
+.order-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.order-card a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.error {
+  color: #dc2626;
+}

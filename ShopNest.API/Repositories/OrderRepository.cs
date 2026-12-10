@@ -205,4 +205,67 @@ public class OrderRepository : IOrderRepository
             .Include(o => o.Payment)
             .FirstOrDefaultAsync();
     }
+    public async Task<Order> CancelOrderAsync(
+    int userId,
+    int orderId)
+    {
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync();
+
+        try
+        {
+            var order = await _context.Orders
+                .Include(o => o.Items)
+                .ThenInclude(i => i.Product)
+                .Include(o => o.Payment)
+                .FirstOrDefaultAsync(o =>
+                    o.OrderId == orderId &&
+                    o.UserId == userId);
+
+            if (order == null)
+                throw new KeyNotFoundException("Order not found.");
+
+            if (order.OrderStatus != "PendingPayment" &&
+                order.OrderStatus != "Confirmed")
+            {
+                throw new InvalidOperationException(
+                    "This order cannot be cancelled.");
+            }
+
+            // Restore stock for every ordered item.
+            foreach (var item in order.Items)
+            {
+                var affectedRows = await _context.Products
+                    .Where(p => p.ProductId == item.ProductId)
+                    .ExecuteUpdateAsync(setters =>
+                        setters.SetProperty(
+                            p => p.Stock,
+                            p => p.Stock + item.Quantity));
+
+                if (affectedRows != 1)
+                {
+                    throw new InvalidOperationException(
+                        "Unable to restore product stock.");
+                }
+            }
+
+            order.OrderStatus = "Cancelled";
+
+            if (order.Payment != null)
+            {
+                order.Payment.PaymentStatus = "Refunded";
+            }
+
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+
+            return order;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
+    }
 }

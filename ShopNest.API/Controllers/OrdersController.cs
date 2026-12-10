@@ -75,4 +75,49 @@ public class OrdersController : ControllerBase
             return BadRequest(new { message = ex.Message });
         }
     }
+
+    [HttpGet]
+    public async Task<IActionResult> GetOrderHistory()
+    {
+        var orders = await _orderService.GetOrderHistoryAsync(
+            GetUserId());
+
+        return Ok(orders);
+    }
+
+    [HttpGet("{orderId:int}")]
+    public async Task<IActionResult> GetOrderById(int orderId)
+    {
+        try
+        {
+            var order = await _orderService.GetOrderByIdAsync(
+                GetUserId(), orderId);
+
+            return Ok(order);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    [HttpPost("{orderId:int}/cancel")]
+    public async Task<IActionResult> CancelOrder(int orderId)
+    {
+        try
+        {
+            var order = await _orderService.CancelOrderAsync(
+                GetUserId(), orderId);
+
+            return Ok(order);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
 }

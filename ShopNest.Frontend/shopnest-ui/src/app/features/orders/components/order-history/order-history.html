@@ -1,0 +1,39 @@
+<section class="orders-page">
+
+  <h2>My Orders</h2>
+
+  <p *ngIf="loading">Loading orders...</p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="!loading && orders.length === 0">
+    You have not placed any orders yet.
+  </p>
+
+  <article class="order-card" *ngFor="let order of orders">
+
+    <div>
+      <h3>Order #{{ order.orderId }}</h3>
+
+      <p>
+        Date:
+        {{ order.orderDate | date:'medium' }}
+      </p>
+
+      <p>
+        Total:
+        {{ order.totalAmount | currency:'INR':'symbol' }}
+      </p>
+
+      <p>Status: {{ order.orderStatus }}</p>
+    </div>
+
+    <a [routerLink]="['/orders', order.orderId]">
+      View Details
+    </a>
+
+  </article>
+
+</section>

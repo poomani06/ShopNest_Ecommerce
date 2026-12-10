@@ -1,0 +1,78 @@
+<section class="order-details">
+
+  <h2>Order Details</h2>
+
+  <p *ngIf="loading">Loading...</p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <ng-container *ngIf="order as currentOrder">
+
+    <h3>Order #{{ currentOrder.orderId }}</h3>
+
+    <p>
+      Order date:
+      {{ currentOrder.orderDate | date:'medium' }}
+    </p>
+
+    <p>Status: {{ currentOrder.orderStatus }}</p>
+
+    <p>
+      Delivery address:
+      {{ currentOrder.deliveryAddress }}
+    </p>
+
+    <h3>Products</h3>
+
+    <article
+      class="item"
+      *ngFor="let item of currentOrder.items"
+    >
+      <div>
+        <strong>{{ item.productName }}</strong>
+
+        <p>Quantity: {{ item.quantity }}</p>
+
+        <p>
+          Unit price:
+          {{ item.unitPrice | currency:'INR':'symbol' }}
+        </p>
+      </div>
+
+      <strong>
+        {{ item.subtotal | currency:'INR':'symbol' }}
+      </strong>
+    </article>
+
+    <h3>
+      Total:
+      {{ currentOrder.totalAmount | currency:'INR':'symbol' }}
+    </h3>
+
+    <h3>Payment</h3>
+
+    <p *ngIf="currentOrder.payment as payment">
+      Method: {{ payment.paymentMethod }}
+    </p>
+
+    <p *ngIf="currentOrder.payment as payment">
+      Status: {{ payment.paymentStatus }}
+    </p>
+
+    <button
+      *ngIf="
+        currentOrder.orderStatus === 'PendingPayment' ||
+        currentOrder.orderStatus === 'Confirmed'
+      "
+      type="button"
+      (click)="cancelOrder()"
+      [disabled]="loading"
+    >
+      Cancel Order
+    </button>
+
+  </ng-container>
+
+</section>

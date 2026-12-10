@@ -10,9 +10,11 @@
         }
 
         @if (user.role.toLowerCase() === 'customer') {
-          <a routerLink="/customer/dashboard">Dashboard</a>
-        }
-
+  <a routerLink="/customer/dashboard">Dashboard</a>
+  <a routerLink="/shop">Shop</a>
+  <a routerLink="/cart">Cart</a>
+  <a routerLink="/orders">My Orders</a>
+}
         <span>{{ user.name }}</span>
 
         <button (click)="logout()">Logout</button>
@@ -23,6 +25,7 @@
         <a routerLink="/register">Register</a>
       </nav>
     }
+    
   </header>
 
   <main class="app-content">
