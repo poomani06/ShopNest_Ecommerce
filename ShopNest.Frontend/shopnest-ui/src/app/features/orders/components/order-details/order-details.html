@@ -61,6 +61,34 @@
       Status: {{ payment.paymentStatus }}
     </p>
 
+<!-- Retry payment for pending orders -->
+<section *ngIf="currentOrder.orderStatus === 'PendingPayment'">
+
+  <h3>Complete Payment</h3>
+
+  <p>Your order is waiting for payment.</p>
+
+  <label for="paymentMethod">Payment Method</label>
+
+  <select
+    id="paymentMethod"
+    [(ngModel)]="paymentMethod"
+    [disabled]="loading"
+  >
+    <option value="UPI">UPI (Simulated)</option>
+    <option value="Card">Card (Simulated)</option>
+  </select>
+
+  <button
+    type="button"
+    (click)="retryPayment()"
+    [disabled]="loading"
+  >
+    {{ loading ? 'Processing...' : 'Retry Payment' }}
+  </button>
+
+</section>
+
     <button
       *ngIf="
         currentOrder.orderStatus === 'PendingPayment' ||

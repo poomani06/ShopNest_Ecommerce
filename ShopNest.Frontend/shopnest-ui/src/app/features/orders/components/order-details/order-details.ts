@@ -1,4 +1,6 @@
+
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -9,7 +11,7 @@ import { Order } from '../../models/order.model';
 @Component({
   selector: 'app-order-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './order-details.html',
   styleUrl: './order-details.css'
 })
@@ -20,6 +22,8 @@ export class OrderDetails implements OnInit {
   order: Order | null = null;
   errorMessage = '';
   loading = false;
+
+  paymentMethod: 'UPI' | 'Card' = 'UPI';
 
   ngOnInit(): void {
     const orderId = Number(
@@ -46,6 +50,36 @@ export class OrderDetails implements OnInit {
         this.errorMessage = this.getErrorMessage(
           error,
           'Unable to load order details.'
+        );
+
+        this.loading = false;
+      }
+    });
+  }
+
+  retryPayment(): void {
+    if (
+      !this.order ||
+      this.order.orderStatus !== 'PendingPayment'
+    ) {
+      return;
+    }
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.orderService.processPayment(
+      this.order.orderId,
+      { paymentMethod: this.paymentMethod }
+    ).subscribe({
+      next: order => {
+        this.order = order;
+        this.loading = false;
+      },
+      error: error => {
+        this.errorMessage = this.getErrorMessage(
+          error,
+          'Payment failed. Please try again.'
         );
 
         this.loading = false;
