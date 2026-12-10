@@ -1,5 +1,4 @@
-﻿
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShopNest.API.DTOs.Orders;
@@ -19,28 +18,53 @@ public class OrdersController : ControllerBase
         _orderService = orderService;
     }
 
-    [HttpPost("checkout")]
-    public async Task<IActionResult> Checkout(
-        CheckoutRequestDto dto)
+    private int GetUserId()
     {
         var value = User.FindFirstValue(
             ClaimTypes.NameIdentifier);
 
         if (!int.TryParse(value, out var userId))
-        {
-            return Unauthorized();
-        }
+            throw new UnauthorizedAccessException();
 
+        return userId;
+    }
+
+    [HttpPost("checkout")]
+    public async Task<IActionResult> Checkout(
+        CheckoutRequestDto dto)
+    {
         try
         {
             var order = await _orderService.CheckoutAsync(
-                userId,
-                dto);
+                GetUserId(), dto);
 
-            return CreatedAtAction(
-                nameof(Checkout),
-                new { id = order.OrderId },
-                order);
+            return Ok(order);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpPost("{orderId:int}/payment")]
+    public async Task<IActionResult> ProcessPayment(
+        int orderId,
+        PaymentRequestDto dto)
+    {
+        try
+        {
+            var order = await _orderService.ProcessPaymentAsync(
+                GetUserId(), orderId, dto);
+
+            return Ok(order);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
         catch (ArgumentException ex)
         {

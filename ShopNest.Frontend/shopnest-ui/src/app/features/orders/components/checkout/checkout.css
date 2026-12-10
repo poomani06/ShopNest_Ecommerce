@@ -1,0 +1,50 @@
+.checkout-page {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 10px;
+}
+
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+button {
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error,
+.validation {
+  color: #dc2626;
+}
+
+.confirmation {
+  padding: 20px;
+  background: #ecfdf5;
+  border-radius: 8px;
+}

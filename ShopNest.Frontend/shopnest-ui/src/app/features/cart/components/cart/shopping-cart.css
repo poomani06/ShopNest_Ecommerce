@@ -31,3 +31,13 @@
 .error {
   color: #c62828;
 }
+.checkout-button {
+  display: block;
+  width: fit-content;
+  margin: 20px 0 0 auto;
+  padding: 12px 22px;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+}

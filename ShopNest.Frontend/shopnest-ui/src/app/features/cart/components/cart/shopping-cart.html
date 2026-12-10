@@ -35,5 +35,12 @@
     <h3 class="total">
       Total: {{ cart.total | currency:'INR':'symbol' }}
     </h3>
+    <a
+  *ngIf="cart.items.length > 0"
+  routerLink="/checkout"
+  class="checkout-button"
+>
+  Proceed to Checkout
+</a>
   </ng-container>
 </section>

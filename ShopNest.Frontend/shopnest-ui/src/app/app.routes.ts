@@ -13,6 +13,8 @@ import { roleGuard } from './core/guards/role.guard';
 import { ProductCatalogue } from './features/products/components/product-catalogue/product-catalogue';
 import { ProductDetails } from './features/products/components/product-details/product-details';
 import { ShoppingCart } from './features/cart/components/cart/shopping-cart';
+import { Checkout } from './features/orders/components/checkout/checkout';
+
 
 export const routes: Routes = [
   {
@@ -59,6 +61,12 @@ export const routes: Routes = [
 {
   path: 'cart',
   component: ShoppingCart,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+},
+{
+  path: 'checkout',
+  component: Checkout,
   canActivate: [authGuard, roleGuard],
   data: { role: 'Customer' }
 },

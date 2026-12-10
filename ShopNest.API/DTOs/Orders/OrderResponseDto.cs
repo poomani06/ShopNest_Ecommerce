@@ -14,4 +14,6 @@ public class OrderResponseDto
     public string DeliveryAddress { get; set; } = string.Empty;
 
     public List<OrderItemResponseDto> Items { get; set; } = new();
+
+    public PaymentResponseDto? Payment { get; set; }
 }

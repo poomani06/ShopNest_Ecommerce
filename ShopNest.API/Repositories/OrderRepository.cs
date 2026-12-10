@@ -125,4 +125,84 @@ public class OrderRepository : IOrderRepository
             throw;
         }
     }
+
+    public async Task<Order> ProcessPaymentAsync(
+    int userId,
+    int orderId,
+    string paymentMethod)
+    {
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync();
+
+        try
+        {
+            var order = await _context.Orders
+                .Include(o => o.Items)
+                .ThenInclude(i => i.Product)
+                .Include(o => o.Payment)
+                .FirstOrDefaultAsync(o =>
+                    o.OrderId == orderId &&
+                    o.UserId == userId);
+
+            if (order == null)
+                throw new KeyNotFoundException("Order not found.");
+
+            if (order.OrderStatus != "PendingPayment")
+                throw new InvalidOperationException(
+                    "This order is not awaiting payment.");
+
+            if (order.Payment != null)
+                throw new InvalidOperationException(
+                    "Payment has already been processed.");
+
+            var payment = new Payment
+            {
+                OrderId = order.OrderId,
+                PaymentMethod = paymentMethod,
+                Amount = order.TotalAmount,
+                PaymentStatus = "Success"
+            };
+
+            _context.Payments.Add(payment);
+
+            order.Payment = payment;
+            order.OrderStatus = "Confirmed";
+
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+
+            return order;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
+    }
+
+    public async Task<List<Order>> GetOrderHistoryAsync(int userId)
+    {
+        return await _context.Orders
+            .Where(o => o.UserId == userId)
+            .Include(o => o.Items)
+            .ThenInclude(i => i.Product)
+            .Include(o => o.Payment)
+            .OrderByDescending(o => o.OrderDate)
+            .ToListAsync();
+    }
+
+    public async Task<Order?> GetOrderByIdAsync(
+        int userId,
+        int orderId)
+    {
+        return await _context.Orders
+            .Where(o =>
+                o.OrderId == orderId &&
+                o.UserId == userId)
+            .Include(o => o.Items)
+            .ThenInclude(i => i.Product)
+            .Include(o => o.Payment)
+            .FirstOrDefaultAsync();
+    }
 }

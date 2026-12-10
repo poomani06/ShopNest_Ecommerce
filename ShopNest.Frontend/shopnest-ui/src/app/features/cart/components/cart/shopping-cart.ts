@@ -4,14 +4,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 import { Cart } from '../../models/cart.model';
 
 @Component({
   selector: 'app-shopping-cart',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './shopping-cart.html',
   styleUrl: './shopping-cart.css'
 })

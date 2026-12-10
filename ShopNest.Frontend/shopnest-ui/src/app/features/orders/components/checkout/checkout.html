@@ -1,0 +1,128 @@
+<section class="checkout-page">
+
+  <h2>Checkout</h2>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <section *ngIf="confirmedOrder as order" class="confirmation">
+    <h2>Order placed successfully!</h2>
+
+    <p>Order ID: {{ order.orderId }}</p>
+    <p>Status: {{ order.orderStatus }}</p>
+
+    <p>
+      Total:
+      {{ order.totalAmount | currency:'INR':'symbol' }}
+    </p>
+
+    <p>Payment: {{ order.payment?.paymentStatus }}</p>
+    <p>Method: {{ order.payment?.paymentMethod }}</p>
+  </section>
+
+  <section *ngIf="pendingOrder && !confirmedOrder">
+    <h3>Order created</h3>
+
+    <p>
+      Order ID: {{ pendingOrder.orderId }}
+    </p>
+
+    <p>Payment is still pending.</p>
+
+    <button
+      type="button"
+      (click)="retryPayment()"
+      [disabled]="loading"
+    >
+      Retry Payment
+    </button>
+  </section>
+
+  <form
+    *ngIf="!confirmedOrder && !pendingOrder"
+    [formGroup]="checkoutForm"
+    (ngSubmit)="placeOrder()"
+  >
+
+    <h3>Delivery Address</h3>
+
+    <textarea
+      formControlName="deliveryAddress"
+      rows="4"
+      placeholder="Enter your complete delivery address"
+    ></textarea>
+
+    <div
+      class="validation"
+      *ngIf="checkoutForm.controls.deliveryAddress.touched"
+    >
+      <small
+        *ngIf="checkoutForm.controls.deliveryAddress.hasError('required')"
+      >
+        Delivery address is required.
+      </small>
+
+      <small
+        *ngIf="
+          checkoutForm.controls.deliveryAddress.hasError('minlength') ||
+          checkoutForm.controls.deliveryAddress.hasError('trimmedAddress')
+        "
+      >
+        Enter at least 10 non-space characters.
+      </small>
+
+      <small
+        *ngIf="checkoutForm.controls.deliveryAddress.hasError('maxlength')"
+      >
+        Maximum 500 characters allowed.
+      </small>
+    </div>
+
+    <h3>Order Summary</h3>
+
+    <div formArrayName="items">
+      <div
+        class="summary-item"
+        *ngFor="let item of items.controls; let i = index"
+        [formGroupName]="i"
+      >
+        <span>{{ item.get('productName')?.value }}</span>
+
+        <span>
+          {{ item.get('quantity')?.value }} ×
+          {{ item.get('unitPrice')?.value | currency:'INR':'symbol' }}
+        </span>
+
+        <strong>
+          {{ item.get('subtotal')?.value | currency:'INR':'symbol' }}
+        </strong>
+      </div>
+    </div>
+
+    <h3>
+      Total:
+      {{ cart?.total | currency:'INR':'symbol' }}
+    </h3>
+
+    <h3>Payment Method</h3>
+
+    <select formControlName="paymentMethod">
+      <option value="UPI">UPI (Simulated)</option>
+      <option value="Card">Card (Simulated)</option>
+    </select>
+
+    <button
+      type="submit"
+      [disabled]="loading || !cart?.items?.length"
+    >
+      {{ loading ? 'Processing...' : 'Place Order and Pay' }}
+    </button>
+
+  </form>
+
+  <p *ngIf="!cart?.items?.length && !confirmedOrder && !pendingOrder">
+    Your cart is empty.
+  </p>
+
+</section>
