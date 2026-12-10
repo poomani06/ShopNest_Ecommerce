@@ -74,39 +74,41 @@ export class Checkout implements OnInit {
   }
 
   loadCart(): void {
-    this.cartService.loadCart().subscribe({
-      next: cart => {
-        this.cart = cart;
+  this.cartService.loadCart().subscribe({
+    next: cart => {
+      this.cart = cart;
 
-        this.items.clear();
-
-        cart.items.forEach(item => {
-          this.items.push(
-            this.fb.group({
-              productName: [
-                { value: item.productName, disabled: true }
-              ],
-              quantity: [
-                { value: item.quantity, disabled: true }
-              ],
-              unitPrice: [
-                { value: item.unitPrice, disabled: true }
-              ],
-              subtotal: [
-                { value: item.subtotal, disabled: true }
-              ]
-            })
-          );
-        });
-      },
-      error: error => {
-        this.errorMessage = this.getErrorMessage(
-          error,
-          'Unable to load cart.'
-        );
+      while (this.items.length > 0) {
+        this.items.removeAt(0);
       }
-    });
-  }
+
+      cart.items.forEach(item => {
+        this.items.push(
+          this.fb.group({
+            productName: [
+              { value: item.productName, disabled: true }
+            ],
+            quantity: [
+              { value: item.quantity, disabled: true }
+            ],
+            unitPrice: [
+              { value: item.unitPrice, disabled: true }
+            ],
+            subtotal: [
+              { value: item.subtotal, disabled: true }
+            ]
+          })
+        );
+      });
+    },
+    error: error => {
+      this.errorMessage = this.getErrorMessage(
+        error,
+        'Unable to load cart.'
+      );
+    }
+  });
+}
 
   placeOrder(): void {
     if (this.checkoutForm.invalid) {
